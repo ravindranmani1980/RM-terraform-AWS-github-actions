@@ -1,10 +1,16 @@
-name: Terraform
+name: Terraform-aws-demo
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
-  workflow_dispatch: # manual button: deletes the VPC
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What do you want to do?
+        type: choice
+        required: true
+        options:
+          - deploy
+          - delete
 
 permissions:
   contents: read
@@ -25,12 +31,12 @@ jobs:
           cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
       - run: terraform init -input=false
       - run: terraform validate
-      - name: Test (pull request)
-        if: github.event_name == 'pull_request'
-        run: terraform plan -input=false
-      - name: Deploy (merge to main)
+      - name: Test
         if: github.event_name == 'push'
+        run: terraform plan -input=false
+      - name: Deploy
+        if: inputs.action == 'deploy'
         run: terraform apply -input=false -auto-approve
-      - name: Delete (manual)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Delete
+        if: inputs.action == 'delete'
         run: terraform destroy -input=false -auto-approve

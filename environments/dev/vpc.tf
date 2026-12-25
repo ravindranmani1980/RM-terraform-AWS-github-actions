@@ -11,6 +11,9 @@ provider "aws" {
 }
 resource "aws_vpc" "Ravindran-Terraform-Demo" {
   cidr_block = "10.101.0.0/16"
+  tags = {
+    Name = "ravindran-demo-vpc"
+  }
 }
 resource "aws_subnet" "Ravindran-Terraform-Demo-subnet-Public" {
   vpc_id     = aws_vpc.Ravindran-Terraform-Demo.id

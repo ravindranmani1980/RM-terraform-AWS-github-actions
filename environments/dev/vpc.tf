@@ -26,7 +26,7 @@ resource "aws_subnet" "Ravindran-Terraform-Demo-subnet-private" {
   vpc_id     = aws_vpc.Ravindran-Terraform-Demo.id
   cidr_block = "10.101.2.0/24"
   tags = {
-    Name = "Ravindran-demo-private-subnet"ß
+    Name = "Ravindran-demo-private-subnet"
   }
 }
 resource "aws_internet_gateway" "Ravindran-Terraform-Demo-igw" {

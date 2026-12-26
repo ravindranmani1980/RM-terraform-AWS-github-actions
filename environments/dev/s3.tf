@@ -5,4 +5,7 @@ resource "aws_s3_bucket" "ravindran-aws-demo" {
   depends_on = [
     aws_vpc.Ravindran-Terraform-Demo
   ]
+  tags = {
+    Name = "ravindran-aws-demo-S3"
+  }
 }
